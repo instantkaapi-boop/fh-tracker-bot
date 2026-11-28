@@ -88,7 +88,7 @@ test('stableSort: dated first ascending, then title, then id', () => {
   assert.deepEqual(sorted, ['c', 'a', 'd', 'b']);
 });
 
-test('rowsFor: person buckets (J+F shared), Ajay gets ready + unassigned, Shamil nothing', () => {
+test('rowsFor: person buckets (J+F shared), Ajay gets ready + unassigned, anyone else nothing', () => {
   const c = classifyRows([
     row({ id: '1', editType: 'Fazil Only' }),
     row({ id: '2', editType: 'Jishnu Only' }),
@@ -99,7 +99,7 @@ test('rowsFor: person buckets (J+F shared), Ajay gets ready + unassigned, Shamil
   assert.deepEqual(rowsFor('Fazil', c).map((r) => r.id).sort(), ['1', '5']);
   assert.deepEqual(rowsFor('Jishnu', c).map((r) => r.id).sort(), ['2', '5']);
   assert.deepEqual(rowsFor('Ajay', c).map((r) => r.id).sort(), ['3', '4']);
-  assert.deepEqual(rowsFor('Shamil', c), []);
+  assert.deepEqual(rowsFor('Someone', c), []);
 });
 
 test('completionUpdate: same shape for every Edit Type, null once past editing', () => {
